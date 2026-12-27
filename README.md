@@ -1,10 +1,24 @@
-[![Fjell · Python · Store Codec](docs/cover.jpg)](https://getfjell.com/)
+# fjell-store-codec · Python
 
-# Fjell Store Codec for Python
+Encode complete Items and check the supplied scope, schema version and typed key before returning decoded data.
 
-**Can another runtime read precisely the record I wrote?** Two teams can use registration zero in the same season. Store Codec keeps the ID type, both parents and the authorized scope in the address, and checks that the body still belongs there.
+[Source release 0.1.0](https://github.com/fjellgrunn/python-store-codec/tree/8a1b1aef788d1c1feeb5e18a62d392ee719eb62b) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.py) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Encode and verify an Item
+
+Encode entry `0` under account `A`. Decode it in the same scope and confirm the ID type, parent order and value survive. Repeat under account `B` and require a different address. Refuse an encoded body whose key differs from the requested key.
+
+**Public API** · `StoreCodec`, `Packet`, `label`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-store-codec @ git+https://github.com/fjellgrunn/python-store-codec@8a1b1aef788d1c1feeb5e18a62d392ee719eb62b'
+```
+
+[API reference](https://getfjell.com/store-codec.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-store-codec) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-store-codec)
 
 ## Run the example
 
